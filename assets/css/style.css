@@ -87,6 +87,7 @@ a { color: inherit; text-decoration: none; }
 .hero-acoes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- estoque ---------- */
+.hero { padding-top: 56px; }
 .estoque {
   max-width: var(--largura); margin: 0 auto; padding: 56px 24px 80px;
   border-top: 1px solid var(--cinza-borda);

@@ -14,22 +14,6 @@
   </header>
 
   <main>
-    <!-- DESTAQUE: logo central + carro com fundo branco -->
-    <section class="hero" id="destaque" hidden>
-      <p class="hero-slogan" data-slogan></p>
-      <a class="hero-foto" data-hero-link><img data-hero-img alt=""></a>
-      <div class="hero-info">
-        <p class="hero-marca" data-hero-marca></p>
-        <h1 class="hero-modelo" data-hero-modelo></h1>
-        <p class="hero-dados" data-hero-dados></p>
-        <p class="hero-preco" data-hero-preco></p>
-        <div class="hero-acoes">
-          <a class="btn btn-escuro" data-hero-link>Ver detalhes</a>
-          <a class="btn btn-whats" data-hero-whats target="_blank" rel="noopener">Tenho interesse</a>
-        </div>
-      </div>
-    </section>
-
     <!-- EXPLORE OS MODELOS: carrossel com setas (dados em config.js > modelos) -->
     <section class="modelos" id="modelos" hidden aria-roledescription="carrossel">
       <h2 class="modelos-titulo" data-modelos-titulo></h2>
@@ -54,6 +38,22 @@
         <a class="btn btn-contorno" id="modelo-whats" target="_blank" rel="noopener">Consultar no WhatsApp</a>
       </div>
       <div class="modelos-pontos" id="modelos-pontos"></div>
+    </section>
+
+    <!-- DESTAQUE: carro com destaque: true (foto real da loja) -->
+    <section class="hero" id="destaque" hidden>
+      <p class="hero-slogan" data-slogan></p>
+      <a class="hero-foto" data-hero-link><img data-hero-img alt=""></a>
+      <div class="hero-info">
+        <p class="hero-marca" data-hero-marca></p>
+        <h1 class="hero-modelo" data-hero-modelo></h1>
+        <p class="hero-dados" data-hero-dados></p>
+        <p class="hero-preco" data-hero-preco></p>
+        <div class="hero-acoes">
+          <a class="btn btn-escuro" data-hero-link>Ver detalhes</a>
+          <a class="btn btn-whats" data-hero-whats target="_blank" rel="noopener">Tenho interesse</a>
+        </div>
+      </div>
     </section>
 
     <!-- FILTRO + VITRINE -->

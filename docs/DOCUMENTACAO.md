@@ -88,7 +88,7 @@ Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
 ### Página inicial (`index.html`)
 - **Topo fixo com o logo centralizado** (fica visível ao rolar a página).
 - **Destaque**: slogan, foto grande do carro (foto real da loja), marca, modelo, ano, km, câmbio, combustível, preço e dois botões ("Ver detalhes" e "Tenho interesse" pelo WhatsApp). O carro do destaque é o que tem `destaque: true` no estoque (se nenhum tiver, usa o primeiro da lista).
-- **Explore nossos modelos** (carrossel): seção logo abaixo do destaque, com fundo vermelho escuro com brilho central, leque de raios e sombra sob o carro (cores ajustáveis no `config.js`), com título, imagem grande do modelo, setas para os lados (← →), chamada curta em caixa alta, nome do modelo, descrição e dois botões:
+- **Explore nossos modelos** (carrossel): **primeira seção do site**, logo abaixo do topo com o logo, com fundo vermelho escuro com brilho central, leque de raios e sombra sob o carro (cores ajustáveis no `config.js`), com título, imagem grande do modelo, setas para os lados (← →), chamada curta em caixa alta, nome do modelo, descrição e dois botões:
   - **Ver no estoque (N)**: filtra a vitrine por aquela marca e modelo e rola a página até ela. Mostra quantas unidades há no estoque; se não houver nenhuma, o botão some.
   - **Consultar no WhatsApp**: abre o WhatsApp com a mensagem *"Olá! Vim pelo site da [garagem] e gostaria de saber se vocês têm [marca modelo] disponível."*
   - Também funciona com os tracinhos (indicadores) abaixo, com as setas do teclado e deslizando o dedo no celular.
@@ -294,6 +294,10 @@ Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou ar
 - Novos arquivos `assets/img/modelos/{hilux,ram,ranger,s10,amarok,frontier,toro,strada}.webp`; removidos os recortes `vcar-*.webp`.
 - Nova página `creditos.html` e `assets/img/modelos/CREDITOS.md`, link "Créditos das imagens" no rodapé (campo `creditosImagens`).
 - Liberados no ambiente os sites `commons.wikimedia.org` e `upload.wikimedia.org`.
+
+### 18/12/2026 — Versão 2.3: carrossel em primeiro lugar
+- Pedido do Gusttavo: *"coloque essa tela em primeiro lugar no site"* (print do carrossel "Explore nossas caminhonetes").
+- Ordem da página inicial agora: topo com logo > carrossel "Explore nossas caminhonetes" > carro em destaque > estoque com filtro > rodapé. Mudança só no `index.html` (ordem das seções) e um ajuste de espaçamento no destaque.
 
 ### Próximos passos
 - [ ] Gusttavo revisar o visual e pedir ajustes.
