@@ -54,12 +54,16 @@
     var raiz = document.documentElement.style;
     if (cores.principal) raiz.setProperty("--cor-principal", cores.principal);
     if (cores.destaque) raiz.setProperty("--cor-destaque", cores.destaque);
-    if (cores.fundo) raiz.setProperty("--cor-fundo", cores.fundo);
+    if (cores.fundo && G.tema !== "escuro") raiz.setProperty("--cor-fundo", cores.fundo);
     if (cores.modelosCor) raiz.setProperty("--modelos-cor", cores.modelosCor);
     if (cores.modelosEscuro) raiz.setProperty("--modelos-escuro", cores.modelosEscuro);
     if (cores.modelosBrilho) raiz.setProperty("--modelos-brilho", cores.modelosBrilho);
 
-    $$("[data-logo]").forEach(function (img) { img.src = G.logo || ""; img.alt = G.nome || "Logo"; });
+    var escuro = G.tema === "escuro";
+    document.documentElement.classList.toggle("tema-escuro", escuro);
+    // No tema escuro o topo usa o logo claro (logoRodape), se existir
+    var logoTopo = (escuro && G.logoRodape) ? G.logoRodape : G.logo;
+    $$("[data-logo]").forEach(function (img) { img.src = logoTopo || ""; img.alt = G.nome || "Logo"; });
     $$("[data-slogan]").forEach(function (el) { el.textContent = G.slogan || ""; });
     $$("[data-whats-geral]").forEach(function (a) { a.href = linkWhats(null); });
 

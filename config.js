@@ -29,11 +29,14 @@ window.GARAGEM = {
   // {veiculo} é trocado automaticamente pelo carro escolhido.
   mensagemWhatsapp: "Olá! Vi no site o {veiculo} e gostaria de mais informações.",
 
+  // Tema do site: "escuro" (fundo preto) ou "claro" (fundo branco)
+  tema: "escuro",
+
   // Cores da marca (use códigos hexadecimais, ex: #C8102E)
   cores: {
     principal: "#232021",   // títulos, botões, rodapé
     destaque: "#D9302B",    // preços e detalhes
-    fundo: "#FFFFFF",       // fundo do site
+    fundo: "#FFFFFF",       // fundo do site (só no tema "claro")
 
     // Seção "Explore nossos modelos" (fundo com brilho e leque de raios)
     modelosCor: "#7A0F1A",      // cor do centro do fundo

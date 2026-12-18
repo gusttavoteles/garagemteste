@@ -25,7 +25,7 @@ Estrutura de arquivos obrigatória:
 - .nojekyll vazio.
 Comente config.js e estoque.js em português explicando, para um leigo, como trocar os dados, adicionar e remover carros.
 
-Visual (inspirado em sites de montadoras premium, minimalista, muito espaço em branco, fundo branco, tipografia Helvetica/Arial, sem copiar marca de ninguém):
+Visual (inspirado em sites de montadoras premium, minimalista, muito espaço livre, tipografia Helvetica/Arial, sem copiar marca de ninguém). Tema configurável em config.js > tema: "escuro" (fundo preto #0C0C0D, cartões #161618, bordas #2A2A2E, textos claros, topo e rodapé pretos com o logo claro) ou "claro" (fundo branco), usando variáveis CSS e uma classe .tema-escuro:
 - Topo fixo com o logo do cliente centralizado.
 - Seção de destaque logo abaixo do carrossel: slogan pequeno em caixa alta, foto grande do carro com destaque: true em fundo branco (se nenhum, o primeiro), marca em caixa alta espaçada, modelo e versão em letra grande e fina, ano, km, câmbio e combustível, preço na cor de destaque, botões "Ver detalhes" e "Tenho interesse" (WhatsApp).
 - Seção "Explore nossos modelos" como PRIMEIRA seção da página, logo abaixo do topo (antes do destaque): carrossel com fundo vermelho escuro (brilho radial vermelho no centro escurecendo até quase preto nas bordas, leque de raios finos art déco saindo de trás do carro e sumindo nas bordas, vinheta escura nas laterais e sombra projetada embaixo do carro; as três cores do efeito ficam em config.js > cores como modelosCor, modelosEscuro e modelosBrilho), o segundo botão preenchido na cor do efeito, título centralizado, imagem grande do modelo com fundo transparente, setas finas (← →) dos dois lados do texto, chamada curta em caixa alta e negrito, nome do modelo grande, descrição de uma linha, botão branco "Ver no estoque (N)" (filtra a vitrine por marca e modelo e rola até ela; some se N for 0) e botão contornado "Consultar no WhatsApp" (mensagem perguntando se têm aquele modelo disponível). Indicadores em tracinhos embaixo, troca com animação deslizante, setas do teclado e deslizar o dedo no celular. Os slides vêm de config.js: tituloModelos e modelos (lista com marca, modelo, chamada, descricao, imagem em assets/img/modelos/). Se modelos estiver vazio, a seção some.
@@ -56,6 +56,7 @@ Dados do cliente:
 - Slogan: [FRASE CURTA, ou "crie um"]
 - WhatsApp: [(DDD) NÚMERO]
 - Mensagem do WhatsApp: [ou "manter a padrão"]
+- Tema: [escuro (fundo preto) / claro (fundo branco)]
 - Cor principal: [#HEX ou "tire do logo"]
 - Cor de destaque: [#HEX ou "tire do logo"]
 - Endereço: [ENDEREÇO COMPLETO]
@@ -140,3 +141,4 @@ Para referência, estas foram as mensagens que deram origem à versão 1.0 (18/1
 7. *"Não tire o fundo dos carros que estão no catálogo."*
 8. *"Não gostei disso. Se caso não tiver a foto das caminhonetes na horizontal. Busque o mesmo modelo na internet e coloque. Faça a mesma edição e qualidade da foto encaminhada mostrando o site da Porsche. Corrija as alterações"* (sobre o carrossel)
 9. *"coloque essa tela em primeiro lugar no site"* (o carrossel "Explore nossas caminhonetes")
+10. *"coloque o fundo do site na paleta preta"*

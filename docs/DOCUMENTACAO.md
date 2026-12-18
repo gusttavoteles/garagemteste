@@ -40,7 +40,7 @@ Criar um **modelo (template) de catálogo online para garagens de carros seminov
 | Perfil | Caminhonetes (Hilux, SW4, RAM, Ranger, S10...), carros de luxo e seminovos |
 | Fonte do estoque e das fotos | Anúncios da loja no NaPista: https://napista.com.br/busca/carro/vendedor-vcar_motors_1175288 (consultado em 18/12/2026) |
 | Logo | Logo da loja publicado no NaPista, convertido para fundo transparente: `assets/img/logo-vcar.png` (letras "MOTORS" escuras, para o topo branco) e `assets/img/logo-vcar-branco.png` (para o rodapé) |
-| Cores | Vermelho da marca `#D9302B`, grafite `#232021`, carrossel em vermelho escuro |
+| Cores | Tema escuro (fundo preto), vermelho da marca `#D9302B`, grafite `#232021`, carrossel em vermelho escuro |
 
 > Atenção: existe outra "V Car Motors" em São José dos Campos - SP. A usada aqui é a de Goiânia, que é a que vende Hilux, RAM e outras caminhonetes.
 
@@ -118,7 +118,7 @@ Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
 ## 5. Como criar o site para um NOVO CLIENTE
 
 1. Copie a pasta inteira do projeto (ou crie um repositório novo a partir deste no GitHub: botão **Use this template** ou **Fork**, ou baixe o ZIP).
-2. Abra `config.js` e troque: `nome`, `slogan`, `whatsapp` (só números, com 55 + DDD), `mensagemWhatsapp`, `cores`, `endereco`, `telefone`, `horario`, `instagram`, `facebook`, `mapa`.
+2. Abra `config.js` e troque: `tema` (`"escuro"` ou `"claro"`), `nome`, `slogan`, `whatsapp` (só números, com 55 + DDD), `mensagemWhatsapp`, `cores`, `endereco`, `telefone`, `horario`, `instagram`, `facebook`, `mapa`.
 3. Ajuste a lista `modelos` (carrossel) no `config.js` com os modelos que o cliente trabalha. Para cada um: `marca` e `modelo` escritos **igual ao estoque.js**, `chamada` (frase curta em caixa alta), `descricao` e `imagem` (PNG com fundo transparente em `assets/img/modelos/`). Fundo transparente é importante porque a seção é escura.
 4. Coloque o logo do cliente em `assets/img/` (de preferência PNG com fundo transparente ou SVG) e ajuste o caminho em `logo:` no `config.js`.
 5. Apague as fotos de exemplo da pasta `fotos/` e coloque as fotos reais.
@@ -298,6 +298,13 @@ Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou ar
 ### 18/12/2026 — Versão 2.3: carrossel em primeiro lugar
 - Pedido do Gusttavo: *"coloque essa tela em primeiro lugar no site"* (print do carrossel "Explore nossas caminhonetes").
 - Ordem da página inicial agora: topo com logo > carrossel "Explore nossas caminhonetes" > carro em destaque > estoque com filtro > rodapé. Mudança só no `index.html` (ordem das seções) e um ajuste de espaçamento no destaque.
+
+### 18/12/2026 — Versão 2.4: tema escuro (fundo preto)
+- Pedido do Gusttavo: *"coloque o fundo do site na paleta preta"*.
+- Novo campo `tema` no `config.js`: `"escuro"` (fundo preto, usado na V-Car) ou `"claro"` (fundo branco, como antes).
+- No tema escuro: fundo `#0C0C0D`, cartões e ficha técnica em `#161618`, bordas `#2A2A2E`, textos claros, topo preto com o logo claro (`logoRodape`), rodapé preto. O carrossel continua com o efeito vermelho; preços continuam no vermelho da marca e botões do WhatsApp em verde.
+- CSS: cores passaram a usar variáveis (`--texto`, `--superficie`, `--topo-fundo`, `--rodape-fundo`) e a classe `.tema-escuro` troca todas de uma vez. O JS (`aplicarMarca`) liga a classe conforme o `config.js`.
+- Testado no Chrome: página inicial, página do carro e celular.
 
 ### Próximos passos
 - [ ] Gusttavo revisar o visual e pedir ajustes.
