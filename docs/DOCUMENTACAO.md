@@ -71,7 +71,7 @@ Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
 ### Página inicial (`index.html`)
 - **Topo fixo com o logo centralizado** (fica visível ao rolar a página).
 - **Destaque**: slogan, foto grande do carro com fundo branco, marca, modelo, ano, km, câmbio, combustível, preço e dois botões ("Ver detalhes" e "Tenho interesse" pelo WhatsApp). O carro do destaque é o que tem `destaque: true` no estoque (se nenhum tiver, usa o primeiro da lista).
-- **Explore nossos modelos** (carrossel): seção escura logo abaixo do destaque, com título, imagem grande do modelo, setas para os lados (← →), chamada curta em caixa alta, nome do modelo, descrição e dois botões:
+- **Explore nossos modelos** (carrossel): seção logo abaixo do destaque, com fundo vermelho escuro com brilho central, leque de raios e sombra sob o carro (cores ajustáveis no `config.js`), com título, imagem grande do modelo, setas para os lados (← →), chamada curta em caixa alta, nome do modelo, descrição e dois botões:
   - **Ver no estoque (N)**: filtra a vitrine por aquela marca e modelo e rola a página até ela. Mostra quantas unidades há no estoque; se não houver nenhuma, o botão some.
   - **Consultar no WhatsApp**: abre o WhatsApp com a mensagem *"Olá! Vim pelo site da [garagem] e gostaria de saber se vocês têm [marca modelo] disponível."*
   - Também funciona com os tracinhos (indicadores) abaixo, com as setas do teclado e deslizando o dedo no celular.
@@ -186,6 +186,17 @@ Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou ar
 - `estoque.js`: os 6 carros de exemplo viraram 8 camionetes de exemplo (dados fictícios).
 - Ilustrações: removidos os sedãs de exemplo; criadas ilustrações de picape com fundo branco em `fotos/` e com fundo transparente em `assets/img/modelos/`.
 - Testado no Chrome (notebook e celular): setas, indicadores, botão "Ver no estoque" filtrando a vitrine e link do WhatsApp.
+
+### 18/12/2026 — Versão 1.2: efeito de fundo vermelho no carrossel
+- Pedido do Gusttavo: *"coloque um efeito igual da foto encaminhada. porem na paleta vermelha"* (mesmo print da Aston Martin São Paulo).
+- Fundo da seção "Explore nossos modelos" refeito em `assets/css/style.css`:
+  - brilho radial vermelho no centro, escurecendo até quase preto nas bordas;
+  - leque de raios finos (efeito art déco) saindo de trás do carro, que se apagam nas bordas (`.modelos::before`);
+  - vinheta escura nas laterais, no topo e embaixo (`.modelos::after`);
+  - sombra projetada abaixo do carro (`drop-shadow` na imagem).
+- O botão "Consultar no WhatsApp" agora é preenchido em vermelho, como o segundo botão do print.
+- As cores do efeito ficam em `config.js > cores`: `modelosCor` (centro, padrão `#7A0F1A`), `modelosEscuro` (bordas, padrão `#1A0205`) e `modelosBrilho` (brilho atrás do carro). Para outro cliente, é só trocar essas três cores (ex.: verde `#0E4A3F` / `#03140F` / `rgba(40,160,130,.4)`).
+- Testado no Chrome (notebook e celular).
 
 ### Próximos passos
 - [ ] Gusttavo revisar o visual e pedir ajustes.

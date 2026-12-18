@@ -29,7 +29,12 @@ window.GARAGEM = {
   cores: {
     principal: "#111111",   // títulos, botões, rodapé
     destaque: "#C8102E",    // preços e detalhes
-    fundo: "#FFFFFF"        // fundo do site
+    fundo: "#FFFFFF",       // fundo do site
+
+    // Seção "Explore nossos modelos" (fundo com brilho e leque de raios)
+    modelosCor: "#7A0F1A",      // cor do centro do fundo
+    modelosEscuro: "#1A0205",   // cor das bordas (bem escura)
+    modelosBrilho: "rgba(214, 40, 56, .42)" // brilho atrás do carro
   },
 
   // Dados de contato exibidos no rodapé (deixe "" para esconder)
