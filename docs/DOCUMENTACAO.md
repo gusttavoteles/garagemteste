@@ -87,7 +87,7 @@ Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
 
 ### Página inicial (`index.html`)
 - **Topo fixo com o logo centralizado** (fica visível ao rolar a página).
-- **Destaque**: slogan, foto grande do carro com fundo branco, marca, modelo, ano, km, câmbio, combustível, preço e dois botões ("Ver detalhes" e "Tenho interesse" pelo WhatsApp). O carro do destaque é o que tem `destaque: true` no estoque (se nenhum tiver, usa o primeiro da lista).
+- **Destaque**: slogan, foto grande do carro (foto real da loja), marca, modelo, ano, km, câmbio, combustível, preço e dois botões ("Ver detalhes" e "Tenho interesse" pelo WhatsApp). O carro do destaque é o que tem `destaque: true` no estoque (se nenhum tiver, usa o primeiro da lista).
 - **Explore nossos modelos** (carrossel): seção logo abaixo do destaque, com fundo vermelho escuro com brilho central, leque de raios e sombra sob o carro (cores ajustáveis no `config.js`), com título, imagem grande do modelo, setas para os lados (← →), chamada curta em caixa alta, nome do modelo, descrição e dois botões:
   - **Ver no estoque (N)**: filtra a vitrine por aquela marca e modelo e rola a página até ela. Mostra quantas unidades há no estoque; se não houver nenhuma, o botão some.
   - **Consultar no WhatsApp**: abre o WhatsApp com a mensagem *"Olá! Vim pelo site da [garagem] e gostaria de saber se vocês têm [marca modelo] disponível."*
@@ -170,25 +170,28 @@ Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
 
 ## 6.1 Como TRATAR AS FOTOS (deixar profissionais)
 
-As fotos enviadas pela loja são tiradas no pátio, com toldo, enfeites e outros carros atrás. O script `ferramentas/tratar-fotos.py` padroniza tudo:
+> **Regra do cliente (18/12/2026):** *"Não tire o fundo dos carros que estão no catálogo."* As fotos do estoque mantêm o fundo real da loja. O recorte (sem fundo) é usado **somente** no carrossel "Explore nossos modelos".
 
-1. **Recorte automático** do veículo com inteligência artificial (biblioteca `rembg`, modelo `birefnet-general`).
-2. **Capa com fundo branco** (1600x1000) e sombra suave no chão, igual à referência visual do site.
-3. **Ajuste de luz, cor e nitidez** na foto original, que vira a 2ª foto do carro (o cliente vê o carro de verdade, na loja).
-4. **Recorte com fundo transparente** (`-recorte.webp`), usado no carrossel.
+As fotos enviadas pela loja são tiradas no pátio, quase sempre na vertical. O script `ferramentas/tratar-fotos.py` padroniza tudo:
 
-O tratamento é honesto: não apaga riscos, não muda cor do carro, não altera rodas nem acessórios. Só fundo, luz, cor, nitidez e enquadramento.
+1. **Ajuste de luz, contraste, cor e nitidez** na foto original.
+2. **Enquadramento horizontal 4:3** em volta do carro (`NOME.jpg`), mantendo o fundo real. É a foto do cartão do estoque, do destaque e a 1ª foto da página do carro.
+3. **Foto completa** (`NOME-completa.jpg`): a original inteira com os mesmos ajustes, mostrando a fachada da loja. É a 2ª foto da página do carro.
+4. **Recorte com fundo transparente** (`NOME-recorte.webp`), feito com inteligência artificial (biblioteca `rembg`, modelo `birefnet-general`), usado só no carrossel.
+5. Opcional: `FUNDO_BRANCO=1` gera também `NOME-branco.jpg` (carro sobre fundo branco), caso algum cliente queira esse estilo.
+
+O tratamento é honesto: não apaga riscos, não muda a cor do carro, não altera rodas nem acessórios.
 
 Como usar:
 ```
 pip install "rembg[cpu]" pillow
 python ferramentas/tratar-fotos.py PASTA_COM_AS_FOTOS_DO_CLIENTE fotos/
 ```
-Nomeie cada foto original com o `id` do carro (ex.: `hilux-srx-2022.jpg`); o script gera `hilux-srx-2022.jpg` (capa), `hilux-srx-2022-loja.jpg` e `hilux-srx-2022-recorte.webp`. Leva cerca de 1 minuto por foto em computador sem placa de vídeo.
+Nomeie cada foto original com o `id` do carro (ex.: `hilux-srx-2022.jpg`). No `estoque.js`, use `fotos: ["fotos/ID.jpg", "fotos/ID-completa.jpg"]`. Os arquivos `-recorte.webp` que forem usados no carrossel vão para `assets/img/modelos/`; os outros podem ser apagados. Leva cerca de 1 minuto por foto em computador sem placa de vídeo.
 
-Depois **confira as capas**: se o recorte pegar um pedaço de toldo ou de outro carro, use a foto `-loja` como primeira foto daquele carro ou peça ao cliente uma foto com o carro mais afastado das coisas.
+Confira os recortes do carrossel: se pegarem um pedaço de toldo ou de outro carro, escolha outra foto daquele modelo.
 
-Dica para o cliente fotografar: carro inteiro no quadro (sem cortar para-choque nem rodas), de 3/4 de frente, celular na altura do farol, de preferência na horizontal.
+Dica para o cliente fotografar: carro inteiro no quadro (sem cortar para-choque nem rodas), de 3/4 de frente, celular na altura do farol, **de preferência na horizontal**, e sem placas de outras lojas ao fundo.
 
 ## 7. Como PUBLICAR (colocar no ar)
 
@@ -245,9 +248,17 @@ Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou ar
 - Tratamento com `ferramentas/tratar-fotos.py`: capa com fundo branco e sombra, foto da loja com luz/cor/nitidez ajustadas e recorte transparente para o carrossel. O primeiro teste com o modelo `isnet-general-use` pegava o toldo junto; o modelo `birefnet-general` resolveu.
 - `config.js`: nome, slogan, logo (topo e rodapé), WhatsApp, endereço, mapa (coordenadas do anúncio), Instagram, cores da marca e carrossel "Explore nossas caminhonetes" com 8 modelos usando os recortes das fotos reais.
 - `estoque.js`: 20 veículos com marca, modelo, versão, ano, km e preço **iguais aos anúncios**. Câmbio e combustível deduzidos da versão; cor deduzida da foto. Descrição e opcionais ficaram vazios porque os anúncios não trazem; o Gusttavo pode completar.
-- Destaque da página inicial: Hilux SRX Plus 2024 vermelha.
+- Destaque da página inicial: Hilux SRX Plus 2024 vermelha (trocado na v2.1).
 - Novo campo `logoRodape` no `config.js` (logo alternativo para o rodapé escuro).
 - Removidas as ilustrações de exemplo (`fotos/exemplo-*`, `assets/img/modelos/*.svg`) e o logo de exemplo.
+
+### 18/12/2026 — Versão 2.1: catálogo com o fundo original das fotos
+- Pedido do Gusttavo: *"Não tire o fundo dos carros que estão no catálogo."*
+- As fotos do estoque (cartões, destaque e página do carro) voltaram a ser as **fotos originais da loja**, com luz, cor e nitidez ajustadas e enquadradas na horizontal (4:3) em volta do carro. A 2ª foto de cada carro é a original inteira (`-completa.jpg`).
+- Removidas as capas com fundo branco. Os recortes sem fundo continuam **só no carrossel**.
+- CSS: cartões, destaque e miniaturas em 4:3 preenchendo o quadro (`object-fit: cover`); galeria mostra a foto inteira.
+- Destaque da página inicial trocado para a RAM 2500 Rodeo Edition 2024 (a foto da Hilux vermelha mostra a placa de uma loja vizinha ao fundo).
+- `ferramentas/tratar-fotos.py` atualizado para gerar esse padrão (fundo branco só com `FUNDO_BRANCO=1`).
 
 ### Próximos passos
 - [ ] Gusttavo revisar o visual e pedir ajustes.

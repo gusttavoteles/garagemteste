@@ -7,8 +7,8 @@
    Para REMOVER (vendido): apague o bloco inteiro do carro.
    Fotos: coloque os arquivos na pasta fotos/ e escreva o nome aqui.
           A PRIMEIRA foto da lista é a capa (de preferência fundo branco).
-   destaque: true  ->  o carro aparece em destaque no topo da página.
-                       Deixe apenas UM carro com destaque: true.
+   destaque: false  ->  o carro aparece em destaque no topo da página.
+                       Deixe apenas UM carro com destaque: false.
    ===================================================================== */
 
 window.ESTOQUE = [
@@ -23,8 +23,8 @@ window.ESTOQUE = [
     cambio: "Automático",
     combustivel: "Diesel",
     cor: "Vermelho",
-    destaque: true,
-    fotos: ["fotos/hilux-srx-plus-2024-vermelha.jpg", "fotos/hilux-srx-plus-2024-vermelha-loja.jpg"],
+    destaque: false,
+    fotos: ["fotos/hilux-srx-plus-2024-vermelha.jpg", "fotos/hilux-srx-plus-2024-vermelha-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -40,7 +40,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Cinza",
     destaque: false,
-    fotos: ["fotos/hilux-srx-plus-2024-cinza.jpg", "fotos/hilux-srx-plus-2024-cinza-loja.jpg"],
+    fotos: ["fotos/hilux-srx-plus-2024-cinza.jpg", "fotos/hilux-srx-plus-2024-cinza-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -56,7 +56,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/hilux-sr-2024.jpg", "fotos/hilux-sr-2024-loja.jpg"],
+    fotos: ["fotos/hilux-sr-2024.jpg", "fotos/hilux-sr-2024-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -72,7 +72,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Preto",
     destaque: false,
-    fotos: ["fotos/hilux-srx-2022-preta.jpg", "fotos/hilux-srx-2022-preta-loja.jpg"],
+    fotos: ["fotos/hilux-srx-2022-preta.jpg", "fotos/hilux-srx-2022-preta-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -88,7 +88,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Vermelho",
     destaque: false,
-    fotos: ["fotos/hilux-srx-2022-vermelha.jpg", "fotos/hilux-srx-2022-vermelha-loja.jpg"],
+    fotos: ["fotos/hilux-srx-2022-vermelha.jpg", "fotos/hilux-srx-2022-vermelha-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -104,7 +104,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Preto",
     destaque: false,
-    fotos: ["fotos/hilux-srx-2021.jpg", "fotos/hilux-srx-2021-loja.jpg"],
+    fotos: ["fotos/hilux-srx-2021.jpg", "fotos/hilux-srx-2021-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -120,7 +120,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/hilux-std-2018.jpg", "fotos/hilux-std-2018-loja.jpg"],
+    fotos: ["fotos/hilux-std-2018.jpg", "fotos/hilux-std-2018-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -135,8 +135,8 @@ window.ESTOQUE = [
     cambio: "Automático",
     combustivel: "Diesel",
     cor: "Preto",
-    destaque: false,
-    fotos: ["fotos/ram-2500-rodeo-2024.jpg", "fotos/ram-2500-rodeo-2024-loja.jpg"],
+    destaque: true,
+    fotos: ["fotos/ram-2500-rodeo-2024.jpg", "fotos/ram-2500-rodeo-2024-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -152,7 +152,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Prata",
     destaque: false,
-    fotos: ["fotos/ram-2500-laramie-2019.jpg", "fotos/ram-2500-laramie-2019-loja.jpg"],
+    fotos: ["fotos/ram-2500-laramie-2019.jpg", "fotos/ram-2500-laramie-2019-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -168,7 +168,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/ranger-limited-2024.jpg", "fotos/ranger-limited-2024-loja.jpg"],
+    fotos: ["fotos/ranger-limited-2024.jpg", "fotos/ranger-limited-2024-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -184,7 +184,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/ranger-storm-2021.jpg", "fotos/ranger-storm-2021-loja.jpg"],
+    fotos: ["fotos/ranger-storm-2021.jpg", "fotos/ranger-storm-2021-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -200,7 +200,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/ranger-xls-2021.jpg", "fotos/ranger-xls-2021-loja.jpg"],
+    fotos: ["fotos/ranger-xls-2021.jpg", "fotos/ranger-xls-2021-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -216,7 +216,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/ranger-xlt-2019.jpg", "fotos/ranger-xlt-2019-loja.jpg"],
+    fotos: ["fotos/ranger-xlt-2019.jpg", "fotos/ranger-xlt-2019-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -232,7 +232,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/s10-ltz-2023.jpg", "fotos/s10-ltz-2023-loja.jpg"],
+    fotos: ["fotos/s10-ltz-2023.jpg", "fotos/s10-ltz-2023-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -248,7 +248,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Preto",
     destaque: false,
-    fotos: ["fotos/s10-ltz-2022.jpg", "fotos/s10-ltz-2022-loja.jpg"],
+    fotos: ["fotos/s10-ltz-2022.jpg", "fotos/s10-ltz-2022-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -264,7 +264,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Preto",
     destaque: false,
-    fotos: ["fotos/frontier-pro4x-2023.jpg", "fotos/frontier-pro4x-2023-loja.jpg"],
+    fotos: ["fotos/frontier-pro4x-2023.jpg", "fotos/frontier-pro4x-2023-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -280,7 +280,7 @@ window.ESTOQUE = [
     combustivel: "Diesel",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/amarok-highline-2020.jpg", "fotos/amarok-highline-2020-loja.jpg"],
+    fotos: ["fotos/amarok-highline-2020.jpg", "fotos/amarok-highline-2020-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -296,7 +296,7 @@ window.ESTOQUE = [
     combustivel: "Flex",
     cor: "Branco",
     destaque: false,
-    fotos: ["fotos/toro-endurance-2021.jpg", "fotos/toro-endurance-2021-loja.jpg"],
+    fotos: ["fotos/toro-endurance-2021.jpg", "fotos/toro-endurance-2021-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -312,7 +312,7 @@ window.ESTOQUE = [
     combustivel: "Flex",
     cor: "Prata",
     destaque: false,
-    fotos: ["fotos/strada-freedom-2020.jpg", "fotos/strada-freedom-2020-loja.jpg"],
+    fotos: ["fotos/strada-freedom-2020.jpg", "fotos/strada-freedom-2020-completa.jpg"],
     descricao: "",
     opcionais: []
   },
@@ -328,7 +328,7 @@ window.ESTOQUE = [
     combustivel: "Flex",
     cor: "Cinza",
     destaque: false,
-    fotos: ["fotos/strada-adventure-2014.jpg", "fotos/strada-adventure-2014-loja.jpg"],
+    fotos: ["fotos/strada-adventure-2014.jpg", "fotos/strada-adventure-2014-completa.jpg"],
     descricao: "",
     opcionais: []
   }

@@ -77,7 +77,7 @@ Atualize o histórico de alterações no docs/DOCUMENTACAO.md do novo repositór
 
 ```
 O cliente é a [NOME DA LOJA] de [CIDADE - UF] ([o que vende]). Encontre os anúncios publicados pela loja [no NaPista / Webmotors / OLX / site próprio: LINK, se souber]. Pegue as fotos e os dados (marca, modelo, versão, ano, km, preço) dos veículos [apenas caminhonetes / todos].
-Analise as fotos e trate com o script ferramentas/tratar-fotos.py (modelo birefnet-general): capa com fundo branco e sombra, foto original com luz, cor e nitidez ajustadas, e recorte transparente para o carrossel. Não altere o veículo em si (nada de apagar riscos ou mudar cor). Confira cada capa e descarte recortes que pegarem toldo ou outros carros.
+Analise as fotos e trate com o script ferramentas/tratar-fotos.py (modelo birefnet-general). NÃO tire o fundo das fotos do catálogo: no estoque use a foto original com luz, cor e nitidez ajustadas, enquadrada na horizontal (4:3) em volta do carro, e a foto original inteira como 2ª foto. O recorte sem fundo é usado só no carrossel. Não altere o veículo em si (nada de apagar riscos ou mudar cor). Evite como destaque fotos com placas de outras lojas ao fundo. Confira os recortes do carrossel e descarte os que pegarem toldo ou outros carros.
 Pegue também o logo publicado pela loja, deixe com fundo transparente (uma versão para o topo branco e outra para o rodapé escuro) e use as cores da marca no config.js.
 Monte o estoque.js com os dados reais, use os recortes no carrossel "Explore nossos modelos", atualize o histórico no docs/DOCUMENTACAO.md, teste no notebook e no celular, mostre prints e suba os arquivos.
 ```
@@ -136,3 +136,4 @@ Para referência, estas foram as mensagens que deram origem à versão 1.0 (18/1
 4. *"Adicione uma section no site onde constará um filtro como no print encaminhado. Nesse filtro, irá mostrar alguns modelos de camionetes (O cliente trabalha apenas com camionete)."* (print do carrossel "Explore nossa gama de modelos" do site da Aston Martin São Paulo, usado só como referência de layout)
 5. *"coloque um efeito igual da foto encaminhada. porem na paleta vermelha"* (efeito de fundo do mesmo print)
 6. *"a garagem que vamos gerar é a V-Car Motors (Vendas Caminhonete/Hilux/Lojas De Veículo/Vendas Carros/SW4/Carros De Luxo/Veículos Semi-novos). Pegue algumas fotos postadas, analise, edite para ficar fotos profissionais e poste"*
+7. *"Não tire o fundo dos carros que estão no catálogo."*

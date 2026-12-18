@@ -1,17 +1,21 @@
 """
 TRATAMENTO PROFISSIONAL DAS FOTOS DOS VEÍCULOS
 ------------------------------------------------
-Para cada foto da pasta de entrada, gera 3 arquivos na pasta de saída:
+Para cada foto da pasta de entrada, gera na pasta de saída:
 
-  NOME.jpg          capa: veículo recortado sobre fundo branco (1600x1000),
-                    com sombra suave no chão. É a 1ª foto do carro no site.
-  NOME-loja.jpg     foto original com ajuste de contraste, cor e nitidez
-                    (mostra o carro na loja, sem esconder nada).
-  NOME-recorte.webp veículo recortado com fundo transparente
-                    (usado no carrossel "Explore nossos modelos").
+  NOME.jpg          foto do catálogo: a foto ORIGINAL (com o fundo real da
+                    loja) com luz, cor e nitidez ajustadas, enquadrada na
+                    horizontal (4:3) em volta do carro. É a 1ª foto no site.
+  NOME-completa.jpg a foto original inteira, com os mesmos ajustes.
+  NOME-recorte.webp veículo recortado com fundo transparente. Usado SÓ no
+                    carrossel "Explore nossos modelos".
+  NOME-branco.jpg   (opcional, com FUNDO_BRANCO=1) carro sobre fundo branco.
 
-O tratamento NÃO altera o veículo: só remove o fundo, corrige luz/cor,
-nitidez e enquadramento. Riscos, amassados e detalhes continuam visíveis.
+REGRA DO CLIENTE: as fotos do catálogo (estoque) NÃO têm o fundo removido.
+O recorte serve apenas para o carrossel.
+
+O tratamento NÃO altera o veículo: só corrige luz/cor, nitidez e
+enquadramento. Riscos, amassados e detalhes continuam visíveis.
 
 Instalação (uma vez):
     pip install "rembg[cpu]" pillow
@@ -59,6 +63,22 @@ def capa_fundo_branco(carro, largura=1600, altura=1000):
     return fundo
 
 
+def enquadrar(foto, caixa):
+    """Recorta a foto na horizontal (4:3) em volta do carro, sem remover o fundo."""
+    x0, y0, x1, y1 = caixa
+    W, H = foto.size
+    largura = min(max((x1 - x0) * 1.12, (y1 - y0) * 1.25 * 4 / 3), W)
+    altura = largura * 3 / 4
+    if altura > H:
+        altura = H
+        largura = altura * 4 / 3
+    cx = (x0 + x1) / 2
+    cy = (y0 + y1) / 2 + (y1 - y0) * 0.04
+    esq = min(max(cx - largura / 2, 0), W - largura)
+    topo = min(max(cy - altura / 2, 0), H - altura)
+    return foto.crop((int(esq), int(topo), int(esq + largura), int(topo + altura)))
+
+
 def main(entrada, saida):
     os.makedirs(saida, exist_ok=True)
     sessao = new_session(MODELO)
@@ -78,11 +98,16 @@ def main(entrada, saida):
         recorte.thumbnail((1400, 1400), Image.LANCZOS)
         recorte.save(os.path.join(saida, nome + "-recorte.webp"), quality=88)
 
-        capa_fundo_branco(carro).save(os.path.join(saida, nome + ".jpg"), quality=86, optimize=True, progressive=True)
+        catalogo = enquadrar(tratada, mascara.getbbox())
+        catalogo.thumbnail((1600, 1200), Image.LANCZOS)
+        catalogo.save(os.path.join(saida, nome + ".jpg"), quality=86, optimize=True, progressive=True)
 
-        loja = tratada.copy()
-        loja.thumbnail((1600, 1600), Image.LANCZOS)
-        loja.save(os.path.join(saida, nome + "-loja.jpg"), quality=84, optimize=True, progressive=True)
+        completa = tratada.copy()
+        completa.thumbnail((1600, 1600), Image.LANCZOS)
+        completa.save(os.path.join(saida, nome + "-completa.jpg"), quality=84, optimize=True, progressive=True)
+
+        if os.environ.get("FUNDO_BRANCO") == "1":
+            capa_fundo_branco(carro).save(os.path.join(saida, nome + "-branco.jpg"), quality=86, optimize=True, progressive=True)
         print("ok:", nome, flush=True)
 
 
