@@ -59,7 +59,7 @@ a { color: inherit; text-decoration: none; }
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--cinza-borda);
 }
-.topo-logo img { height: 52px; width: auto; }
+.topo-logo img { height: 56px; width: auto; }
 .topo-voltar {
   position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
   font-size: 15px; color: var(--cinza-texto);
@@ -195,7 +195,7 @@ a { color: inherit; text-decoration: none; }
 .modelos-palco { max-width: 980px; margin: 8px auto 0; overflow: hidden; }
 .modelos-trilho { display: flex; transition: transform .6s cubic-bezier(.22,.61,.36,1); }
 .modelos-slide { flex: 0 0 100%; }
-.modelos-slide img { filter: drop-shadow(0 28px 30px rgba(0,0,0,.55)); width: 100%; aspect-ratio: 16 / 9; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.modelos-slide img { padding: 5% 12% 9%; filter: drop-shadow(0 28px 30px rgba(0,0,0,.55)); width: 100%; aspect-ratio: 16 / 9; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .modelos-controles {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
   max-width: 720px; margin: -8px auto 0;
@@ -223,6 +223,7 @@ a { color: inherit; text-decoration: none; }
 .rodape { background: var(--cor-principal); color: #fff; padding: 48px 24px 24px; }
 .rodape-conteudo { max-width: var(--largura); margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .rodape-logo { height: 46px; width: auto; filter: brightness(0) invert(1); }
+.rodape-logo-original { height: 64px; filter: none; }
 .rodape-info p { font-size: 15px; opacity: .85; }
 .rodape-info a:hover, .rodape-redes a:hover { text-decoration: underline; }
 .rodape-redes { display: flex; gap: 20px; font-weight: 600; }

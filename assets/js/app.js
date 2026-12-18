@@ -76,7 +76,7 @@
       if (G.facebook) redes.push('<a href="' + esc(G.facebook) + '" target="_blank" rel="noopener">Facebook</a>');
       rodape.innerHTML =
         '<div class="rodape-conteudo">' +
-          '<img class="rodape-logo" src="' + esc(G.logo || "") + '" alt="' + esc(G.nome || "") + '">' +
+          '<img class="rodape-logo' + (G.logoRodape ? " rodape-logo-original" : "") + '" src="' + esc(G.logoRodape || G.logo || "") + '" alt="' + esc(G.nome || "") + '">' +
           '<div class="rodape-info">' + itens.map(function (i) { return "<p>" + i + "</p>"; }).join("") + "</div>" +
           (redes.length ? '<div class="rodape-redes">' + redes.join("") + "</div>" : "") +
         "</div>" +

@@ -8,18 +8,22 @@
 
 window.GARAGEM = {
   // Nome que aparece no título da aba, no rodapé e nas mensagens
-  nome: "Garagem Modelo",
+  nome: "V-Car Motors",
 
   // Frase curta abaixo do logo na página inicial
-  slogan: "Camionetes seminovas selecionadas, prontas para você.",
+  slogan: "Caminhonetes seminovas em Goiânia",
 
   // Caminho do logo (coloque o arquivo em assets/img/)
   // Formatos aceitos: .svg, .png ou .jpg (PNG com fundo transparente fica melhor)
-  logo: "assets/img/logo.svg",
+  logo: "assets/img/logo-vcar.png",
+
+  // Versão do logo para o rodapé escuro (opcional). Se ficar "", o site
+  // deixa o logo principal todo branco automaticamente.
+  logoRodape: "assets/img/logo-vcar-branco.png",
 
   // WhatsApp da garagem: só números, com 55 + DDD + número
   // Exemplo: (11) 98765-4321  ->  "5511987654321"
-  whatsapp: "5511999999999",
+  whatsapp: "5562985874877",
 
   // Mensagem enviada quando o cliente clica em "Tenho interesse".
   // {veiculo} é trocado automaticamente pelo carro escolhido.
@@ -27,8 +31,8 @@ window.GARAGEM = {
 
   // Cores da marca (use códigos hexadecimais, ex: #C8102E)
   cores: {
-    principal: "#111111",   // títulos, botões, rodapé
-    destaque: "#C8102E",    // preços e detalhes
+    principal: "#232021",   // títulos, botões, rodapé
+    destaque: "#D9302B",    // preços e detalhes
     fundo: "#FFFFFF",       // fundo do site
 
     // Seção "Explore nossos modelos" (fundo com brilho e leque de raios)
@@ -38,14 +42,14 @@ window.GARAGEM = {
   },
 
   // Dados de contato exibidos no rodapé (deixe "" para esconder)
-  endereco: "Av. Exemplo, 1000 - Centro, São Paulo - SP",
-  telefone: "(11) 99999-9999",
-  horario: "Seg a Sex: 9h às 18h | Sáb: 9h às 13h",
-  instagram: "https://instagram.com/garagemmodelo",
+  endereco: "Av. República do Líbano, 799, Qd. 30A - Setor Aeroporto, Goiânia - GO",
+  telefone: "(62) 98587-4877",
+  horario: "",
+  instagram: "https://www.instagram.com/v_carmotors/",
   facebook: "",
 
   // Link do Google Maps (opcional). Deixe "" para esconder.
-  mapa: "https://maps.google.com/?q=Av.+Exemplo,+1000+São+Paulo",
+  mapa: "https://www.google.com/maps/search/?api=1&query=-16.673297,-49.2687673",
 
   /* -------------------------------------------------------------------
      SEÇÃO "EXPLORE OS MODELOS" (carrossel com setas)
@@ -55,49 +59,31 @@ window.GARAGEM = {
      Imagem: de preferência PNG com fundo transparente, carro de lado
      ou de 3/4, na pasta assets/img/modelos/.
      ------------------------------------------------------------------- */
-  tituloModelos: "Explore nossos modelos",
+  tituloModelos: "Explore nossas caminhonetes",
   modelos: [
-    {
-      marca: "Toyota", modelo: "Hilux",
-      chamada: "INDESTRUTÍVEL.",
-      descricao: "A picape mais vendida do Brasil, pronta para qualquer terreno.",
-      imagem: "assets/img/modelos/hilux.svg"
-    },
-    {
-      marca: "Ford", modelo: "Ranger",
-      chamada: "FORÇA V6.",
-      descricao: "Tecnologia e desempenho para o trabalho e para a estrada.",
-      imagem: "assets/img/modelos/ranger.svg"
-    },
-    {
-      marca: "Chevrolet", modelo: "S10",
-      chamada: "PRONTA PARA TUDO.",
-      descricao: "Robustez a diesel com conforto de SUV.",
-      imagem: "assets/img/modelos/s10.svg"
-    },
-    {
-      marca: "Volkswagen", modelo: "Amarok",
-      chamada: "PREMIUM DE VERDADE.",
-      descricao: "Motor V6 e acabamento refinado em uma picape média.",
-      imagem: "assets/img/modelos/amarok.svg"
-    },
-    {
-      marca: "Mitsubishi", modelo: "L200 Triton",
-      chamada: "NASCIDA NA TRILHA.",
-      descricao: "Tração 4x4 de verdade para quem não tem medo de lama.",
-      imagem: "assets/img/modelos/l200.svg"
-    },
-    {
-      marca: "Nissan", modelo: "Frontier",
-      chamada: "AVENTURA SEM LIMITE.",
-      descricao: "Conforto, segurança e capacidade off-road na mesma picape.",
-      imagem: "assets/img/modelos/frontier.svg"
-    },
-    {
-      marca: "Fiat", modelo: "Toro",
-      chamada: "VERSÁTIL.",
-      descricao: "Dirigibilidade de carro com caçamba de picape.",
-      imagem: "assets/img/modelos/toro.svg"
-    }
+    { marca: "Toyota", modelo: "Hilux", chamada: "A MAIS PROCURADA.",
+      descricao: "SR, SRX e SRX Plus 4x4 diesel no nosso estoque.",
+      imagem: "assets/img/modelos/vcar-hilux.webp" },
+    { marca: "RAM", modelo: "RAM 2500", chamada: "TAMANHO É DOCUMENTO.",
+      descricao: "Motor 6.7 turbodiesel, Laramie e Rodeo Edition.",
+      imagem: "assets/img/modelos/vcar-ram-2500.webp" },
+    { marca: "Ford", modelo: "Ranger", chamada: "FORÇA PARA O TRABALHO.",
+      descricao: "Da XLS à Limited V6, todas 4x4 automáticas.",
+      imagem: "assets/img/modelos/vcar-ranger.webp" },
+    { marca: "Chevrolet", modelo: "S10", chamada: "ROBUSTA E COMPLETA.",
+      descricao: "S10 LTZ 2.8 diesel 4x4 automática.",
+      imagem: "assets/img/modelos/vcar-s10.webp" },
+    { marca: "Volkswagen", modelo: "Amarok", chamada: "CONFORTO DE SEDÃ.",
+      descricao: "Amarok Highline 4Motion automática.",
+      imagem: "assets/img/modelos/vcar-amarok.webp" },
+    { marca: "Nissan", modelo: "Frontier", chamada: "PRONTA PARA A AVENTURA.",
+      descricao: "Frontier PRO-4X biturbo diesel.",
+      imagem: "assets/img/modelos/vcar-frontier.webp" },
+    { marca: "Fiat", modelo: "Toro", chamada: "VERSÁTIL NO DIA A DIA.",
+      descricao: "Picape com dirigibilidade de carro.",
+      imagem: "assets/img/modelos/vcar-toro.webp" },
+    { marca: "Fiat", modelo: "Strada", chamada: "ECONOMIA QUE TRABALHA.",
+      descricao: "Cabine dupla, ideal para o trabalho e a família.",
+      imagem: "assets/img/modelos/vcar-strada.webp" }
   ]
 };

@@ -29,6 +29,21 @@ Criar um **modelo (template) de catálogo online para garagens de carros seminov
 
 ---
 
+## 1.1 Cliente atual: V-Car Motors
+
+| Item | Valor |
+|---|---|
+| Loja | V-Car Motors, Goiânia - GO |
+| Endereço | Av. República do Líbano, 799, Qd. 30A - Setor Aeroporto |
+| WhatsApp | (62) 98587-4877 |
+| Instagram | https://www.instagram.com/v_carmotors/ |
+| Perfil | Caminhonetes (Hilux, SW4, RAM, Ranger, S10...), carros de luxo e seminovos |
+| Fonte do estoque e das fotos | Anúncios da loja no NaPista: https://napista.com.br/busca/carro/vendedor-vcar_motors_1175288 (consultado em 18/12/2026) |
+| Logo | Logo da loja publicado no NaPista, convertido para fundo transparente: `assets/img/logo-vcar.png` (letras "MOTORS" escuras, para o topo branco) e `assets/img/logo-vcar-branco.png` (para o rodapé) |
+| Cores | Vermelho da marca `#D9302B`, grafite `#232021`, carrossel em vermelho escuro |
+
+> Atenção: existe outra "V Car Motors" em São José dos Campos - SP. A usada aqui é a de Goiânia, que é a que vende Hilux, RAM e outras caminhonetes.
+
 ## 2. Tecnologia escolhida e por quê
 
 - **HTML + CSS + JavaScript puros**, sem framework e sem servidor.
@@ -55,6 +70,8 @@ garagemteste/
 │       ├── logo.svg      >>> LOGO DO CLIENTE (substituir)
 │       ├── modelos/      >>> IMAGENS DO CARROSSEL "Explore nossos modelos"
 │       └── sem-foto.svg  Imagem usada quando um carro não tem foto
+├── ferramentas/
+│   └── tratar-fotos.py   Script que deixa as fotos com cara profissional (seção 6.1)
 ├── docs/
 │   ├── DOCUMENTACAO.md   Este arquivo
 │   └── PROMPTS.md        Prompts exatos para recriar o site para outro cliente
@@ -151,6 +168,28 @@ Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
 
 ---
 
+## 6.1 Como TRATAR AS FOTOS (deixar profissionais)
+
+As fotos enviadas pela loja são tiradas no pátio, com toldo, enfeites e outros carros atrás. O script `ferramentas/tratar-fotos.py` padroniza tudo:
+
+1. **Recorte automático** do veículo com inteligência artificial (biblioteca `rembg`, modelo `birefnet-general`).
+2. **Capa com fundo branco** (1600x1000) e sombra suave no chão, igual à referência visual do site.
+3. **Ajuste de luz, cor e nitidez** na foto original, que vira a 2ª foto do carro (o cliente vê o carro de verdade, na loja).
+4. **Recorte com fundo transparente** (`-recorte.webp`), usado no carrossel.
+
+O tratamento é honesto: não apaga riscos, não muda cor do carro, não altera rodas nem acessórios. Só fundo, luz, cor, nitidez e enquadramento.
+
+Como usar:
+```
+pip install "rembg[cpu]" pillow
+python ferramentas/tratar-fotos.py PASTA_COM_AS_FOTOS_DO_CLIENTE fotos/
+```
+Nomeie cada foto original com o `id` do carro (ex.: `hilux-srx-2022.jpg`); o script gera `hilux-srx-2022.jpg` (capa), `hilux-srx-2022-loja.jpg` e `hilux-srx-2022-recorte.webp`. Leva cerca de 1 minuto por foto em computador sem placa de vídeo.
+
+Depois **confira as capas**: se o recorte pegar um pedaço de toldo ou de outro carro, use a foto `-loja` como primeira foto daquele carro ou peça ao cliente uma foto com o carro mais afastado das coisas.
+
+Dica para o cliente fotografar: carro inteiro no quadro (sem cortar para-choque nem rodas), de 3/4 de frente, celular na altura do farol, de preferência na horizontal.
+
 ## 7. Como PUBLICAR (colocar no ar)
 
 ### Opção A: GitHub Pages (grátis)
@@ -198,7 +237,22 @@ Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou ar
 - As cores do efeito ficam em `config.js > cores`: `modelosCor` (centro, padrão `#7A0F1A`), `modelosEscuro` (bordas, padrão `#1A0205`) e `modelosBrilho` (brilho atrás do carro). Para outro cliente, é só trocar essas três cores (ex.: verde `#0E4A3F` / `#03140F` / `rgba(40,160,130,.4)`).
 - Testado no Chrome (notebook e celular).
 
+### 18/12/2026 — Versão 2.0: site da V-Car Motors
+- Pedido do Gusttavo: *"a garagem que vamos gerar é a V-Car Motors (Vendas Caminhonete/Hilux/Lojas De Veículo/Vendas Carros/SW4/Carros De Luxo/Veículos Semi-novos). Pegue algumas fotos postadas, analise, edite para ficar fotos profissionais e poste"*.
+- Pesquisa: encontrada a V-Car Motors de Goiânia e seus 31 anúncios no NaPista. O Instagram bloqueia acesso automático, então as fotos vieram do NaPista (são as mesmas fotos da loja, com a fachada "V-CAR MOTORS").
+- Selecionadas as **20 caminhonetes** do estoque (o cliente trabalha com caminhonetes): 7 Hilux, 2 RAM 2500, 4 Ranger, 2 S10, 1 Frontier, 1 Amarok, 1 Toro e 2 Strada. Carros de passeio (Fox, Ka, Onix, Civic, Idea, Nivus, BMW X3, Mercedes C180) e SUVs (Pajero, Haval H9) ficaram de fora.
+- Análise das fotos: todas tiradas no pátio, quase todas na vertical, com toldo e bandeirinhas atrás e placa coberta com a plaqueta da loja.
+- Tratamento com `ferramentas/tratar-fotos.py`: capa com fundo branco e sombra, foto da loja com luz/cor/nitidez ajustadas e recorte transparente para o carrossel. O primeiro teste com o modelo `isnet-general-use` pegava o toldo junto; o modelo `birefnet-general` resolveu.
+- `config.js`: nome, slogan, logo (topo e rodapé), WhatsApp, endereço, mapa (coordenadas do anúncio), Instagram, cores da marca e carrossel "Explore nossas caminhonetes" com 8 modelos usando os recortes das fotos reais.
+- `estoque.js`: 20 veículos com marca, modelo, versão, ano, km e preço **iguais aos anúncios**. Câmbio e combustível deduzidos da versão; cor deduzida da foto. Descrição e opcionais ficaram vazios porque os anúncios não trazem; o Gusttavo pode completar.
+- Destaque da página inicial: Hilux SRX Plus 2024 vermelha.
+- Novo campo `logoRodape` no `config.js` (logo alternativo para o rodapé escuro).
+- Removidas as ilustrações de exemplo (`fotos/exemplo-*`, `assets/img/modelos/*.svg`) e o logo de exemplo.
+
 ### Próximos passos
 - [ ] Gusttavo revisar o visual e pedir ajustes.
 - [ ] Publicar no GitHub Pages ou Netlify (passo 3 do plano).
-- [ ] Trocar pelos dados, logo e fotos do primeiro cliente real.
+- [x] Trocar pelos dados, logo e fotos do primeiro cliente real (V-Car Motors).
+- [ ] Conferir preços e disponibilidade com a V-Car antes de publicar (o estoque é de 18/12/2026).
+- [ ] Completar descrição e opcionais de cada carro.
+- [ ] Confirmar horário de funcionamento (ficou escondido).
