@@ -1,0 +1,193 @@
+# Documentação do Catálogo Modelo para Garagens
+
+Registro de tudo que foi feito no projeto, em ordem. Atualize este arquivo a cada mudança.
+
+---
+
+## 1. Objetivo
+
+Criar um **modelo (template) de catálogo online para garagens de carros seminovos** que fica pronto uma vez e depois é reaproveitado para cada cliente, trocando apenas nome, logo, cores, contatos e estoque.
+
+### Requisitos definidos com o Gusttavo (18/12/2026)
+
+| Tema | Decisão |
+|---|---|
+| Quem cadastra o estoque | O Gusttavo cria o primeiro estoque. O cliente envia as fotos mensalmente e o Gusttavo atualiza o site. |
+| O que o visitante faz | Filtra por **marca** e **modelo** e envia a solicitação pelo **WhatsApp** para perguntar sobre o veículo. |
+| Referência visual | Página de modelos da Porsche Brasil: **logo no centro do topo** e **primeira foto de um carro com fundo branco**. Só a ideia de layout foi usada; nenhuma marca, texto ou imagem da Porsche está no projeto. |
+| Seção de modelos | Carrossel "Explore nossos modelos" com setas, foto grande, chamada, nome do modelo, descrição e botões (referência: print do site da Aston Martin São Paulo, só a ideia de layout). O primeiro cliente trabalha **apenas com camionetes**, então os modelos e o estoque de exemplo são de picapes. |
+| Formato de entrega | Um **site separado para cada garagem** (suposição, pois a pergunta ficou em aberto). |
+| Orçamento e prazo | Já acertados com o cliente. |
+| Repositório | https://github.com/gusttavoteles/garagemteste |
+| Documentação | Tudo documentado neste arquivo. Prompts para repetir o site ficam em `docs/PROMPTS.md`. |
+
+### Plano aprovado
+
+1. Montar o modelo visual do catálogo (vitrine, filtro, página do carro, WhatsApp).
+2. Separar o que muda de cliente para cliente (configuração + estoque).
+3. Colocar no ar e documentar o processo.
+
+---
+
+## 2. Tecnologia escolhida e por quê
+
+- **HTML + CSS + JavaScript puros**, sem framework e sem servidor.
+  - Abre com dois cliques no computador (não precisa instalar nada).
+  - Hospedagem gratuita em qualquer serviço de site estático (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+  - Fácil de copiar para um novo cliente: é só duplicar a pasta.
+- O estoque fica em `estoque.js` (e não em `.json`) para o site funcionar também abrindo o arquivo direto no navegador, sem servidor.
+
+---
+
+## 3. Estrutura de arquivos
+
+```
+garagemteste/
+├── index.html            Página inicial: logo central, carro em destaque, filtro e vitrine
+├── veiculo.html          Página de detalhes de um carro (veiculo.html?id=ID-DO-CARRO)
+├── config.js             >>> DADOS DO CLIENTE (nome, logo, cores, WhatsApp, endereço, modelos do carrossel)
+├── estoque.js            >>> LISTA DE CARROS (atualizar todo mês)
+├── fotos/                >>> FOTOS DOS CARROS (as de exemplo são desenhos SVG)
+├── assets/
+│   ├── css/style.css     Visual do site (não precisa mexer para trocar de cliente)
+│   ├── js/app.js         Lógica: filtro, WhatsApp, página do carro (não precisa mexer)
+│   └── img/
+│       ├── logo.svg      >>> LOGO DO CLIENTE (substituir)
+│       ├── modelos/      >>> IMAGENS DO CARROSSEL "Explore nossos modelos"
+│       └── sem-foto.svg  Imagem usada quando um carro não tem foto
+├── docs/
+│   ├── DOCUMENTACAO.md   Este arquivo
+│   └── PROMPTS.md        Prompts exatos para recriar o site para outro cliente
+├── .nojekyll             Faz o GitHub Pages servir os arquivos como estão
+└── README.md             Resumo rápido
+```
+
+Os itens marcados com `>>>` são os **únicos que mudam por cliente**.
+
+---
+
+## 4. Funcionalidades
+
+### Página inicial (`index.html`)
+- **Topo fixo com o logo centralizado** (fica visível ao rolar a página).
+- **Destaque**: slogan, foto grande do carro com fundo branco, marca, modelo, ano, km, câmbio, combustível, preço e dois botões ("Ver detalhes" e "Tenho interesse" pelo WhatsApp). O carro do destaque é o que tem `destaque: true` no estoque (se nenhum tiver, usa o primeiro da lista).
+- **Explore nossos modelos** (carrossel): seção escura logo abaixo do destaque, com título, imagem grande do modelo, setas para os lados (← →), chamada curta em caixa alta, nome do modelo, descrição e dois botões:
+  - **Ver no estoque (N)**: filtra a vitrine por aquela marca e modelo e rola a página até ela. Mostra quantas unidades há no estoque; se não houver nenhuma, o botão some.
+  - **Consultar no WhatsApp**: abre o WhatsApp com a mensagem *"Olá! Vim pelo site da [garagem] e gostaria de saber se vocês têm [marca modelo] disponível."*
+  - Também funciona com os tracinhos (indicadores) abaixo, com as setas do teclado e deslizando o dedo no celular.
+  - Os slides vêm da lista `modelos` no `config.js`. Para esconder a seção, deixe `modelos: []`.
+- **Filtro por marca e modelo**: o campo de modelo mostra só os modelos da marca escolhida. Botão "Limpar" volta a mostrar tudo. Mostra a contagem de veículos.
+- O filtro também funciona por link, por exemplo `index.html?marca=Toyota` ou `index.html?marca=Toyota&modelo=Hilux` (útil para posts no Instagram).
+- **Vitrine em cartões**: foto, marca, modelo, versão, ano, km, câmbio, preço, botões "Detalhes" e "WhatsApp".
+- **Botão flutuante de WhatsApp** no canto inferior direito.
+- **Rodapé** com logo, endereço (com link do mapa), telefone, horário e redes sociais.
+
+### Página do veículo (`veiculo.html?id=...`)
+- Galeria com foto principal e miniaturas clicáveis.
+- Marca, modelo, versão, preço, ficha técnica (ano, km, câmbio, combustível, cor), descrição e opcionais.
+- Botão grande "Tenho interesse neste veículo" que abre o WhatsApp com a mensagem pronta, citando marca, modelo, versão e ano.
+- Se o carro foi removido do estoque, mostra "Este veículo não está mais disponível" com link para o estoque.
+
+### WhatsApp
+- Usa o link oficial `https://wa.me/NUMERO?text=MENSAGEM`.
+- A mensagem vem de `mensagemWhatsapp` no `config.js`. O texto `{veiculo}` é trocado pelo nome completo do carro.
+- Exemplo de mensagem gerada: *"Olá! Vi no site o Toyota Corolla 2.0 XEi CVT 2022/2022 e gostaria de mais informações."*
+
+### Celular
+- Layout responsivo testado em 390 px de largura (iPhone) e 1366 px (notebook). No celular os botões ocupam a largura toda e os filtros ficam um embaixo do outro.
+
+---
+
+## 5. Como criar o site para um NOVO CLIENTE
+
+1. Copie a pasta inteira do projeto (ou crie um repositório novo a partir deste no GitHub: botão **Use this template** ou **Fork**, ou baixe o ZIP).
+2. Abra `config.js` e troque: `nome`, `slogan`, `whatsapp` (só números, com 55 + DDD), `mensagemWhatsapp`, `cores`, `endereco`, `telefone`, `horario`, `instagram`, `facebook`, `mapa`.
+3. Ajuste a lista `modelos` (carrossel) no `config.js` com os modelos que o cliente trabalha. Para cada um: `marca` e `modelo` escritos **igual ao estoque.js**, `chamada` (frase curta em caixa alta), `descricao` e `imagem` (PNG com fundo transparente em `assets/img/modelos/`). Fundo transparente é importante porque a seção é escura.
+4. Coloque o logo do cliente em `assets/img/` (de preferência PNG com fundo transparente ou SVG) e ajuste o caminho em `logo:` no `config.js`.
+5. Apague as fotos de exemplo da pasta `fotos/` e coloque as fotos reais.
+6. Abra `estoque.js` e cadastre os carros (veja a seção 6).
+7. Abra `index.html` no navegador para conferir.
+8. Publique (seção 7).
+
+> Dica de logo: no rodapé o logo aparece **branco** automaticamente (filtro de cor). Se o logo do cliente tiver várias cores e ficar estranho, é só remover a linha `filter:` da classe `.rodape-logo` em `assets/css/style.css`.
+
+---
+
+## 6. Como ATUALIZAR O ESTOQUE (todo mês)
+
+1. Receba as fotos do cliente. **Renomeie** cada foto de forma simples, sem espaço e sem acento, por exemplo `corolla-2022-1.jpg`, `corolla-2022-2.jpg`.
+2. Coloque as fotos na pasta `fotos/`.
+3. Abra `estoque.js`:
+   - **Carro novo**: copie um bloco `{ ... },` inteiro, cole no fim da lista e troque os dados. O `id` precisa ser único (sugestão: `modelo-ano`, como `hilux-2019`).
+   - **Carro vendido**: apague o bloco inteiro dele e apague as fotos dele da pasta `fotos/`.
+   - **Mudou o preço**: troque só o número do `preco` (sem pontos, sem R$: `129900`).
+4. A **primeira foto** da lista `fotos` é a capa. Use uma foto com **fundo branco** ou neutro para manter o visual.
+5. Deixe `destaque: true` em apenas **um** carro (o da vitrine principal).
+6. Salve, abra `index.html` para conferir e publique.
+
+### Campos de cada carro
+
+| Campo | Exemplo | Observação |
+|---|---|---|
+| `id` | `"corolla-2022"` | Único, sem espaço e sem acento. Vira o link da página do carro. |
+| `marca` | `"Toyota"` | Aparece no filtro de marca. Escreva sempre igual (ex.: não misturar "VW" e "Volkswagen"). |
+| `modelo` | `"Corolla"` | Aparece no filtro de modelo. |
+| `versao` | `"2.0 XEi CVT"` | Opcional. |
+| `ano` | `"2022/2022"` | Fabricação/modelo, entre aspas. |
+| `km` | `38500` | Só número. |
+| `preco` | `129900` | Só número. Use `""` para mostrar "Consulte". |
+| `cambio` | `"Automático"` | |
+| `combustivel` | `"Flex"` | |
+| `cor` | `"Prata"` | |
+| `destaque` | `true` ou `false` | Só um carro com `true`. |
+| `fotos` | `["fotos/a.jpg", "fotos/b.jpg"]` | Primeira = capa. |
+| `descricao` | `"Único dono..."` | Opcional. |
+| `opcionais` | `["Teto solar", "Couro"]` | Opcional. |
+
+### Dicas para as fotos
+- Formato **JPG**, largura de **1600 px** é suficiente. Fotos de celular muito grandes deixam o site lento: reduza em sites como squoosh.app ou tinypng.com antes de subir.
+- Proporção ideal **16:9 ou 16:10** (deitada). Fotos em pé ficam com faixas brancas nas laterais.
+- Para fundo branco: ferramentas de remover fundo (remove.bg, Canva, Photoroom) ajudam a deixar a capa igual à referência.
+
+---
+
+## 7. Como PUBLICAR (colocar no ar)
+
+### Opção A: GitHub Pages (grátis)
+1. No repositório do cliente no GitHub, vá em **Settings > Pages**.
+2. Em **Source**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e clique em **Save**.
+3. Em 1 a 2 minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+4. Domínio próprio (ex.: `garagemx.com.br`): em **Settings > Pages > Custom domain**, digite o domínio. No registro do domínio (Registro.br, Hostinger etc.) crie um registro **CNAME** `www` apontando para `SEU-USUARIO.github.io` e registros **A** do domínio raiz para os IPs que o GitHub indica na própria página de ajuda dele.
+5. Observação: no plano gratuito do GitHub, o Pages só funciona com repositório **público**.
+
+### Opção B: Netlify (grátis)
+1. Entre em netlify.com, clique em **Add new site > Deploy manually** e arraste a pasta do projeto. Pronto.
+2. Ou conecte ao repositório do GitHub para publicar sozinho a cada alteração.
+
+Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou arrastar a pasta de novo (Netlify manual).
+
+---
+
+## 8. Histórico de alterações
+
+### 18/12/2026 — Versão 1.0 do modelo
+- Levantamento de requisitos e plano de 3 passos aprovado pelo Gusttavo.
+- Repositório `gusttavoteles/garagemteste` conectado ao projeto.
+- Criados `index.html`, `veiculo.html`, `assets/css/style.css`, `assets/js/app.js`.
+- Criados `config.js` (cliente de exemplo "Garagem Modelo") e `estoque.js` com 6 carros de exemplo (Toyota Corolla, Jeep Compass, Honda Civic, Chevrolet Onix, Toyota Hilux, Volkswagen T-Cross). Dados fictícios.
+- Criados logo de exemplo (`assets/img/logo.svg`), imagem "sem foto" e 12 ilustrações SVG de carro com fundo branco em `fotos/` para servir de exemplo até chegarem as fotos reais.
+- Testado no Google Chrome em tela de notebook (1366 px) e de celular (390 px): página inicial, filtro, página do veículo e links de WhatsApp.
+- Criados `docs/DOCUMENTACAO.md` (este arquivo) e `docs/PROMPTS.md`.
+
+### 18/12/2026 — Versão 1.1: seção "Explore nossos modelos" e foco em camionetes
+- Pedido do Gusttavo: *"Adicione uma section no site onde constará um filtro como no print encaminhado. Nesse filtro, irá mostrar alguns modelos de camionetes (O cliente trabalha apenas com camionete)."*
+- Nova seção carrossel em `index.html` (entre o destaque e o estoque), lógica em `assets/js/app.js` (função `carrosselModelos`) e estilo em `assets/css/style.css` (bloco "explore os modelos").
+- `config.js`: novos campos `tituloModelos` e `modelos` (7 picapes de exemplo: Toyota Hilux, Ford Ranger, Chevrolet S10, Volkswagen Amarok, Mitsubishi L200 Triton, Nissan Frontier, Fiat Toro). Slogan trocado para camionetes.
+- `estoque.js`: os 6 carros de exemplo viraram 8 camionetes de exemplo (dados fictícios).
+- Ilustrações: removidos os sedãs de exemplo; criadas ilustrações de picape com fundo branco em `fotos/` e com fundo transparente em `assets/img/modelos/`.
+- Testado no Chrome (notebook e celular): setas, indicadores, botão "Ver no estoque" filtrando a vitrine e link do WhatsApp.
+
+### Próximos passos
+- [ ] Gusttavo revisar o visual e pedir ajustes.
+- [ ] Publicar no GitHub Pages ou Netlify (passo 3 do plano).
+- [ ] Trocar pelos dados, logo e fotos do primeiro cliente real.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <g fill="none" stroke="#111" stroke-width="4">
+    <circle cx="60" cy="60" r="44"/>
+    <path d="M34 70 L46 54 Q60 44 74 54 L86 70 Z" fill="#111"/>
+  </g>
+  <text x="122" y="58" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#111">GARAGEM</text>
+  <text x="124" y="90" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="10" fill="#C8102E">MODELO</text>
+</svg>

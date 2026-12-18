@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veículo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a href="index.html#estoque" class="topo-voltar">&larr; Estoque</a>
+    <a href="index.html" class="topo-logo"><img data-logo alt="Logo"></a>
+  </header>
+
+  <main class="detalhe" id="detalhe">
+    <p class="vazio" id="nao-encontrado" hidden>
+      Este veículo não está mais disponível. <a href="index.html#estoque">Ver o estoque</a>
+    </p>
+
+    <div class="detalhe-conteudo" id="detalhe-conteudo" hidden>
+      <section class="galeria">
+        <div class="galeria-principal"><img id="foto-principal" alt=""></div>
+        <div class="galeria-miniaturas" id="miniaturas"></div>
+      </section>
+
+      <section class="ficha">
+        <p class="ficha-marca" id="d-marca"></p>
+        <h1 class="ficha-modelo" id="d-modelo"></h1>
+        <p class="ficha-versao" id="d-versao"></p>
+        <p class="ficha-preco" id="d-preco"></p>
+
+        <a class="btn btn-whats btn-grande" id="d-whats" target="_blank" rel="noopener">Tenho interesse neste veículo</a>
+
+        <dl class="ficha-dados" id="d-dados"></dl>
+
+        <div id="d-descricao-bloco">
+          <h2>Sobre o veículo</h2>
+          <p id="d-descricao"></p>
+        </div>
+
+        <div id="d-opcionais-bloco">
+          <h2>Opcionais</h2>
+          <ul class="opcionais" id="d-opcionais"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape" id="rodape"></footer>
+
+  <script src="config.js"></script>
+  <script src="estoque.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>Catalogo.paginaVeiculo();</script>
+</body>
+</html>
