@@ -6,7 +6,7 @@ Modelo de catálogo online para garagens de carros seminovos. Cliente atual: **V
 
 ## O que muda para cada cliente
 - `config.js` — nome, logo, cores, WhatsApp, endereço, redes sociais
-- `assets/img/` — logo
+- `assets/img/` — logo e fotos do carrossel (créditos em `assets/img/modelos/CREDITOS.md`)
 - `estoque.js` — lista de carros
 - `fotos/` — fotos dos carros (tratadas com `ferramentas/tratar-fotos.py`)
 

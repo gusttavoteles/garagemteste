@@ -80,7 +80,8 @@
           '<div class="rodape-info">' + itens.map(function (i) { return "<p>" + i + "</p>"; }).join("") + "</div>" +
           (redes.length ? '<div class="rodape-redes">' + redes.join("") + "</div>" : "") +
         "</div>" +
-        '<p class="rodape-copy">&copy; ' + new Date().getFullYear() + " " + esc(G.nome || "") + "</p>";
+        '<p class="rodape-copy">&copy; ' + new Date().getFullYear() + " " + esc(G.nome || "") +
+        (G.creditosImagens ? ' &middot; <a href="' + esc(G.creditosImagens) + '">Créditos das imagens</a>' : "") + "</p>";
     }
   }
 
@@ -314,5 +315,7 @@
     }
   }
 
-  window.Catalogo = { paginaInicial: paginaInicial, paginaVeiculo: paginaVeiculo };
+  function paginaSimples() { aplicarMarca(); }
+
+  window.Catalogo = { paginaInicial: paginaInicial, paginaVeiculo: paginaVeiculo, paginaSimples: paginaSimples };
 })();

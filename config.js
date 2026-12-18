@@ -51,6 +51,9 @@ window.GARAGEM = {
   // Link do Google Maps (opcional). Deixe "" para esconder.
   mapa: "https://www.google.com/maps/search/?api=1&query=-16.673297,-49.2687673",
 
+  // Página com os créditos das fotos de internet (deixe "" para esconder o link)
+  creditosImagens: "creditos.html",
+
   /* -------------------------------------------------------------------
      SEÇÃO "EXPLORE OS MODELOS" (carrossel com setas)
      Cada item é um slide. O botão "Ver no estoque" filtra o estoque
@@ -63,27 +66,27 @@ window.GARAGEM = {
   modelos: [
     { marca: "Toyota", modelo: "Hilux", chamada: "A MAIS PROCURADA.",
       descricao: "SR, SRX e SRX Plus 4x4 diesel no nosso estoque.",
-      imagem: "assets/img/modelos/vcar-hilux.webp" },
+      imagem: "assets/img/modelos/hilux.webp" },
     { marca: "RAM", modelo: "RAM 2500", chamada: "TAMANHO É DOCUMENTO.",
       descricao: "Motor 6.7 turbodiesel, Laramie e Rodeo Edition.",
-      imagem: "assets/img/modelos/vcar-ram-2500.webp" },
+      imagem: "assets/img/modelos/ram.webp" },
     { marca: "Ford", modelo: "Ranger", chamada: "FORÇA PARA O TRABALHO.",
       descricao: "Da XLS à Limited V6, todas 4x4 automáticas.",
-      imagem: "assets/img/modelos/vcar-ranger.webp" },
+      imagem: "assets/img/modelos/ranger.webp" },
     { marca: "Chevrolet", modelo: "S10", chamada: "ROBUSTA E COMPLETA.",
       descricao: "S10 LTZ 2.8 diesel 4x4 automática.",
-      imagem: "assets/img/modelos/vcar-s10.webp" },
+      imagem: "assets/img/modelos/s10.webp" },
     { marca: "Volkswagen", modelo: "Amarok", chamada: "CONFORTO DE SEDÃ.",
       descricao: "Amarok Highline 4Motion automática.",
-      imagem: "assets/img/modelos/vcar-amarok.webp" },
+      imagem: "assets/img/modelos/amarok.webp" },
     { marca: "Nissan", modelo: "Frontier", chamada: "PRONTA PARA A AVENTURA.",
       descricao: "Frontier PRO-4X biturbo diesel.",
-      imagem: "assets/img/modelos/vcar-frontier.webp" },
+      imagem: "assets/img/modelos/frontier.webp" },
     { marca: "Fiat", modelo: "Toro", chamada: "VERSÁTIL NO DIA A DIA.",
       descricao: "Picape com dirigibilidade de carro.",
-      imagem: "assets/img/modelos/vcar-toro.webp" },
+      imagem: "assets/img/modelos/toro.webp" },
     { marca: "Fiat", modelo: "Strada", chamada: "ECONOMIA QUE TRABALHA.",
       descricao: "Cabine dupla, ideal para o trabalho e a família.",
-      imagem: "assets/img/modelos/vcar-strada.webp" }
+      imagem: "assets/img/modelos/strada.webp" }
   ]
 };

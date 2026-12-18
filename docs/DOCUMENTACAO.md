@@ -177,7 +177,7 @@ As fotos enviadas pela loja são tiradas no pátio, quase sempre na vertical. O 
 1. **Ajuste de luz, contraste, cor e nitidez** na foto original.
 2. **Enquadramento horizontal 4:3** em volta do carro (`NOME.jpg`), mantendo o fundo real. É a foto do cartão do estoque, do destaque e a 1ª foto da página do carro.
 3. **Foto completa** (`NOME-completa.jpg`): a original inteira com os mesmos ajustes, mostrando a fachada da loja. É a 2ª foto da página do carro.
-4. **Recorte com fundo transparente** (`NOME-recorte.webp`), feito com inteligência artificial (biblioteca `rembg`, modelo `birefnet-general`), usado só no carrossel.
+4. **Recorte com fundo transparente** (`NOME-recorte.webp`), feito com inteligência artificial (biblioteca `rembg`, modelo `birefnet-general`). Só serve para o carrossel quando a foto da loja for horizontal e com o carro inteiro; senão, use foto de estúdio da internet (seção 6.2).
 5. Opcional: `FUNDO_BRANCO=1` gera também `NOME-branco.jpg` (carro sobre fundo branco), caso algum cliente queira esse estilo.
 
 O tratamento é honesto: não apaga riscos, não muda a cor do carro, não altera rodas nem acessórios.
@@ -192,6 +192,34 @@ Nomeie cada foto original com o `id` do carro (ex.: `hilux-srx-2022.jpg`). No `e
 Confira os recortes do carrossel: se pegarem um pedaço de toldo ou de outro carro, escolha outra foto daquele modelo.
 
 Dica para o cliente fotografar: carro inteiro no quadro (sem cortar para-choque nem rodas), de 3/4 de frente, celular na altura do farol, **de preferência na horizontal**, e sem placas de outras lojas ao fundo.
+
+## 6.2 Fotos do CARROSSEL (estilo estúdio)
+
+Pedido do Gusttavo: o carrossel deve ter fotos com cara de estúdio, como a referência da Porsche. Quando a loja não tiver foto boa (na horizontal, carro inteiro) de um modelo, **buscar o mesmo modelo na internet** e aplicar a mesma edição.
+
+Como foi feito para a V-Car:
+1. **Fonte:** Wikimedia Commons, só fotos com licença livre que permite uso comercial (CC0, CC BY, CC BY-SA). Escolhida uma foto de 3/4 de frente, carro inteiro, da geração mais próxima do estoque.
+2. **Download:** pelas miniaturas oficiais de 1920 px (o Wikimedia bloqueia download do arquivo original em série). O pedido se identifica com o link do repositório no User-Agent, como a regra do Wikimedia exige (autorizado pelo Gusttavo).
+3. **Edição:** recorte do fundo com `rembg` (modelo `birefnet-general`), ajuste de contraste, cor e nitidez, placa coberta com uma plaqueta neutra escura e sombra projetada no site (CSS). O carro não é alterado.
+4. **Arquivos:** `assets/img/modelos/MODELO.webp` (fundo transparente, até 1400 px).
+5. **Créditos obrigatórios:** a tabela fica em `assets/img/modelos/CREDITOS.md` e na página `creditos.html`, com link no rodapé ("Créditos das imagens", campo `creditosImagens` no `config.js`). Ao trocar uma foto, atualize os dois.
+
+Fotos usadas hoje:
+
+| Modelo | Arquivo no Wikimedia Commons | Licença |
+|---|---|---|
+| Toyota Hilux | 2023 Toyota Hilux GR Sport D-4D 4WD DCB.jpg | CC BY-SA 4.0 |
+| RAM 2500 | 20 Ram 2500 Laramie Longhorn.jpg | CC0 |
+| Ford Ranger | 2024 Ford Ranger V6 Limited (Argentina), front side.jpg | CC BY 4.0 |
+| Chevrolet S10 | Chevrolet S-10 High Country 2019.jpg | CC BY 4.0 |
+| VW Amarok | 2015 Volkswagen Amarok (2H MY16) TDI400 Highline 4MOTION 4-door utility.jpg | CC BY 2.0 |
+| Nissan Frontier | 2024 Nissan Navara Double-Cab PRO-4X.jpg (Navara é o nome da Frontier fora do Brasil) | CC BY-SA 4.0 |
+| Fiat Toro | 2019 Fiat Toro 2.0 Volcano 4x4.jpg | CC BY 4.0 |
+| Fiat Strada | Fiat Strada Mk6 Volcano in Uruguay - front.jpg | CC BY-SA 4.0 |
+
+Autores e links completos: `assets/img/modelos/CREDITOS.md`.
+
+> Se o cliente mandar fotos próprias boas (horizontal, carro inteiro, sem muita coisa atrás), prefira as dele.
 
 ## 7. Como PUBLICAR (colocar no ar)
 
@@ -259,6 +287,13 @@ Sempre que atualizar o estoque, basta subir os arquivos alterados (GitHub) ou ar
 - CSS: cartões, destaque e miniaturas em 4:3 preenchendo o quadro (`object-fit: cover`); galeria mostra a foto inteira.
 - Destaque da página inicial trocado para a RAM 2500 Rodeo Edition 2024 (a foto da Hilux vermelha mostra a placa de uma loja vizinha ao fundo).
 - `ferramentas/tratar-fotos.py` atualizado para gerar esse padrão (fundo branco só com `FUNDO_BRANCO=1`).
+
+### 18/12/2026 — Versão 2.2: carrossel com fotos de estúdio
+- Pedido do Gusttavo: *"Não gostei disso. Se caso não tiver a foto das caminhonetes na horizontal. Busque o mesmo modelo na internet e coloque. Faça a mesma edição e qualidade da foto encaminhada mostrando o site da Porsche. Corrija as alterações"*.
+- As fotos da loja são verticais e com o carro cortado, então os 8 modelos do carrossel passaram a usar fotos do Wikimedia Commons (licença livre), editadas no estilo estúdio (seção 6.2).
+- Novos arquivos `assets/img/modelos/{hilux,ram,ranger,s10,amarok,frontier,toro,strada}.webp`; removidos os recortes `vcar-*.webp`.
+- Nova página `creditos.html` e `assets/img/modelos/CREDITOS.md`, link "Créditos das imagens" no rodapé (campo `creditosImagens`).
+- Liberados no ambiente os sites `commons.wikimedia.org` e `upload.wikimedia.org`.
 
 ### Próximos passos
 - [ ] Gusttavo revisar o visual e pedir ajustes.
